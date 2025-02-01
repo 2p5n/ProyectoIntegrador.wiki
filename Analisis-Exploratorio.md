@@ -1,0 +1,1 @@
+El proyecto trabajado sobre el DataSet que lleva por nombre pi_movies presenta 18 columnas: [Columnas], cada una con sus diferentes datos. Con ello, se presenta el analisis exploratorio de cada una de las columnas.
