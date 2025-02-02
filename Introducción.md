@@ -62,7 +62,7 @@ val rutaCsv = "data/pi_movies_complete.csv"
   val datos = reader.allWithHeaders()
 ```
 
-## - ANALISIS EXPLORATIVO DE DATOS (EDA):
+## ANALISIS EXPLORATIVO DE DATOS (EDA):
 
 ```
 
