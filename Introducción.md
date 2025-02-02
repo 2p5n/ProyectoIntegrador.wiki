@@ -12,9 +12,59 @@ Aquí encontrarán toda la documentación necesaria para la realización de nues
 Este proyecto tiene como objetivo mejorar la eficiencia de una base de datos mediante la limpieza y depuración de datos inconsistentes o erróneos. Para ello, se implementan técnicas avanzadas de limpieza utilizando el lenguaje de programación Scala y diferentes sentencias de MySQL, un sistema de gestión de bases de datos relacionales de código abierto.
 
 Nuestro objetivo principal en este proyecto es aplicar conocimientos propuestos por nuestros docentes tutores como lo es la aplicación de ciertas librerías para la facilitación del procesamiento de datos u como la aplicación de los diferentes tipos de modelos que se puede aplicar a una base de datos como lo son los Lógicos, conceptuales y físicos
+## Descripción de Datos
+```
+Columna | Tipo de Dato | Descripción
+
+adult | boolean | Pelicula para adultos
+belongs_to_collection | JSON | Si la pelicula pertenece a una colecccion  Atributos del json:  - id (identificador único de la colección) - name (nombre de la colección) - poster_path (ruta de la imagen del cartel) - backdrop_path (ruta de la imagen de fondo).
+budget | double | Presupuesto para la pelicula
+genres | JSON | Lista de generos de la pelicula  Atributos del json: - id (identificador único) - name (nombre del género)
+homopage | string | URL de la pagina web oficial de la pelicula
+Id | int | Identificador único de la película
+imdb_id | string | identificador único de una entidad en la base de datos de películas en línea Internet Movie Database
+original_language | string | Idioma en el que fue grabada la película
+original title | string | Nombre original de la película
+overview | string | Sinopsis de la pelicula
+popularity | double | Popularidad de la pelicula
+poster_path | string | Imagen de la pelicula (URL)
+production_companies | JSON | Compañias asociadas a la pelicula  Atributos del json:  - id (identificador único) - name (nombre de la compañía)
+production-countries | JSON | Paises donde se estreno la pelicula  Atributos del json: - iso_3166_1 (código para representar los nombres de los países) - name (nombre del país)
+release_date | fecha | Fecha de lanzamiento
+revenue | double | Ingresos ganados
+runtime | double | Duracion de la pelicula
+spoken_languages | JSON | Lista de idiomas de la pelicula. Atributos del json: - iso _639_1 (código que identifica los principales idiomas del mundo) - name (nombre del idioma)
+status | string | Estado pelicula
+tagline | string | Lema de la pelicula
+title | string | Titulo de la pelicula
+video | boolean | Video asociado a la pelicula
+vote_average | double | Votos promedio
+vote_count | int | Numero de votos recibidos
+keywords | JSON | Palabras claves  Atributos del json: - id (identificador único) - name (nombre de la palabra clave)
+cast | JSON | Actores participantes
+crew | JSON | Empleados del equipo tecnico
+ratings | JSON | Calificacion de la pelicula
+
+```
+## Lectura CSV
+Usando Tototoshi en Scala
+```
+import com.github.tototoshi.csv._
+
+val rutaCsv = "data/pi_movies_complete.csv"
+
+  // Leer el archivo CSV
+  implicit val csvFormat: DefaultCSVFormat = new DefaultCSVFormat {
+    override val delimiter = ';' // Delimitador usado en el archivo
+  }
+
+  val reader = CSVReader.open(new File(rutaCsv))
+  val datos = reader.allWithHeaders()
+```
 
 ## - ANALISIS EXPLORATIVO DE DATOS (EDA):
-```bash
+
+```
 
 ANÁLISIS EXPLORATORIO DE DATOS DE: budget
 min.: 0.0
@@ -150,4 +200,3 @@ In Produ                       -> 1
 
 Frecuencia en columna 'video':
 False                          -> 3479
-
