@@ -109,21 +109,16 @@ desviacion = 864.5387091781951
 moda: Some(1.0)
 =======================================
 ANÁLISIS EXPLORATIVO DE FRECUENCIAS
+===========================================
 
 Frecuencia en columna 'adult':
 False                          -> 3486
-Robert Montgomery plays Jack Kelly, a shipping clerk who gives the boss tips on the links while romancing his daughter (Dorothy Jordan) in this fluffy, addition to what must be one of the most obscure of all movie subgenres: The Golf Musical! -> 1
-It turns out that Julian pulled off a real estate scam and took off with the money. Carrie is obsessed with her brother. Her jealousy of Lily pushes her to discover the shady land deal for herself and she does everything she can to wreck their marriage. -> 1
-But Peppino is not really interested in cultural affairs: He supports “La Revolución” and “General” Carasco, who utilizes the feastful premiere of “Richard III.” to raid Vera Cruz for Comandante Zapata. But shortly after the Mexican Army shows up with some canons in tow to sort things out. -> 1
-The film included appearances by guitarist Adrian Belew, author William S. Burroughs (who famously briefly dances a slow tango with Anderson during one song), keyboardist Joy Askew, and percussionist David Van Tieghem. Also, Barry Sonnenfeld, who was early in his movie-making career, receives an early film credit for operating second projection camera on this film. -> 1
-Academy Award®-nominated director Daniel Raim (The Man on Lincoln’s Nose), captures the late life coming together of renowned art directors Robert Boyle (North by Northwest, The Birds), Henry Bumstead (To Kill a Mockingbird, The Sting) and Albert Nozaki (The War of the Worlds, The Ten Commandments), storyboard illustrator Harold Michelson (The Graduate, Star Trek: The Motion Picture), and master cinematographers Haskell Wexler (Who’s Afraid of Virginia Woolf?, Medium Cool) and Conrad Hall (In Cold Blood, Butch Cassidy and the Sundance Kid).  These prolif -> 1
-Guidi and Padre Albino, Italian like him, succeed to flee and save Carasco accidentially from the firing squad. Whereas the latter coninues his re -> 1
-A melancholy, inescapable cycle on the brink of womanhood - infinitely. -> 1
-The film was produced and directed by documentarians Kate Davis and David Heilbroner, and is based on the book by historian David Carter, Stonewall: The Riots That Sparked the Gay Revolution. The title theme is by Gary Lionelli. -> 1
 True                           -> 1
-A series of lessons on discipline, desire, discovery, and disappearance. -> 1
-The film follows 57-year-old “Tiger Temple,” who earns the title of China’s first citizen reporter after he impulsively documents an unfolding murder and 27-year-old “Zola” who recognizes the opportunity to increase his fame and future prospects by reporting on sensitive news throughout China. -> 1
-A mansion perched on a Cycladic rock. -> 1
+===========================================
+
+Frecuencia en columna 'video':
+False                          -> 3479
+===========================================
 
 Frecuencia en columna 'original_language':
 en                             -> 2514
@@ -183,20 +178,10 @@ ab                             -> 1
 id                             -> 1
 kk                             -> 1
 sl                             -> 1
+===========================================
 
 Frecuencia en columna 'status':
 Released                       -> 3455
 Rumored                        -> 13
 Post Pro                       -> 5
 In Produ                       -> 1
-[{"userId":251197,"rating":1.0,"timestamp":1391675766},{"userId":128539,"rating":4.5,"timestamp":1452359571},{"userId":65876,"rating":1.0,"timestamp":1393122005}] -> 1
-[{"userId":83312,"rating":2.0,"timestamp":1482247129},{"userId":219729,"rating":3.0,"timestamp":1469392101},{"userId":81593,"rating":4.0,"timestamp":1445790803}] -> 1
-{"userId":54406,"rating":4.5,"timestamp":1479037564} -> 1
-[{"userId":200861,"rating":3.0,"timestamp":1496400672},{"userId":167809,"rating":2.0,"timestamp":1477266394},{"userId":165232,"rating":5.0,"timestamp":1436140573},{"userId":268239,"rating":3.0,"timestamp":1485642660},{"userId":251197,"rating":1.0,"timestamp":1451330006},{"userId":108212,"rating":3.0,"timestamp":1447887111}] -> 1
-{"userId":55790,"rating":3.0,"timestamp":1462647810} -> 1
-[{"userId":45811,"rating":4.0,"timestamp":1484395416},{"userId":56244,"rating":2.5,"timestamp":1469890449},{"userId":131718,"rating":3.5,"timestamp":1438292428},{"userId":222647,"rating":3.0,"timestamp":1489811029},{"userId":115995,"rating":4.0,"timestamp":1422909778}] -> 1
-[{"userId":45811,"rating":3.0,"timestamp":1498895335},{"userId":35284,"rating":3.0,"timestamp":1448512813},{"userId":136340,"rating":2.0,"timestamp":1462713414},{"userId":245637,"rating":3.5,"timestamp":1436565259},{"userId":61161,"rating":4.0,"timestamp":1457351762},{"userId":98787,"rating":4.5,"timestamp":1466871063},{"userId":51256,"rating":3.5,"timestamp":1495053447},{"userId":75142,"rating":0.5,"timestamp":1486910993},{"userId":101276,"rating":3.0,"timestamp":1462783946},{"userId":258253,"rating":1.5,"timestamp":1486760650},{"userId":78447,"rating":1.5,"timestamp":1476835888},{"userId":79843,"rating":2.5,"timestamp":1442818246},{"userId":210792,"rating":4.0,"timestamp":1467114631},{"userId":213570,"rating":0.5,"timestamp":1467643871}] -> 1
-[{"userId":184345,"rating":2.0,"timestamp":1440288675},{"userId":78910,"rating":1.0,"timestamp":1494280569},{"userId":213057,"rating":1.0,"timestamp":1437317754},{"userId":270123,"rating":1.5,"timestamp":1436135268},{"userId":48747,"rating":2.0,"timestamp":1448481657},{"userId":37222,"rating":1.5,"timestamp":1486061372},{"userId":128429,"rating":0.5,"timestamp":1494615466},{"userId":129148,"rating":2.0,"timestamp":1439517555},{"userId":134719,"rating":3.0,"timestamp":1442786318},{"userId":167809,"rating":0.5,"timestamp":1417730410},{"userId":251197,"rating":1.0,"timestamp":1401666883},{"userId":259374,"rating":2.5,"timestamp":1427733689}] -> 1
-
-Frecuencia en columna 'video':
-False                          -> 3479
