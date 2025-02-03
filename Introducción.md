@@ -6,6 +6,7 @@ Este proyecto tiene como objetivo mejorar la eficiencia de una base de datos med
 - [Objetivo del Proyecto](#objetivo-del-proyecto)
 - [Estructura de los Datos](#estructura-de-los-datos)
 - [Lectura del CSV](#lectura-del-csv)
+- [Métodos de inserción](#métodos-de-inserción)
 - [Análisis Exploratorio de Datos (EDA)](#análisis-exploratorio-de-datos-eda)
 - [Herramientas Utilizadas](#herramientas-utilizadas)
 
@@ -36,7 +37,7 @@ El conjunto de datos está compuesto por múltiples columnas que representan div
 | **poster_path**      | string       | Imagen de la película (URL)                                                                      |
 | **production_companies** | JSON      | Compañías asociadas a la película. Atributos: `id`, `name`                                         |
 | **release_date**     | date         | Fecha de lanzamiento                                                                              |
-| **revenue**          | double       | Ingresos ganados                                                                                 |
+| **revenue**          | double       | Ingresos ganados                                                                                 | 
 | **runtime**          | double       | Duración de la película                                                                            |
 | **status**           | string       | Estado de la película (e.g., "Released", "Rumored")                                              |
 | **vote_average**     | double       | Promedio de votos                                                                                 |
@@ -61,42 +62,45 @@ val datos = reader.allWithHeaders()
 ```
 ## Análisis Exploratorio de Datos (EDA)
 ```scala
-ANÁLISIS EXPLORATORIO DE DATOS DE: budget
+JSONS:
+filas válidas.: 3471
+filas inválidas.:26
+ANÁLISIS EXPLORATORIO DE DATOS DE: 'budget'
 min.: 0.0
 avg.: 7301751.568110123
 max.: 3.8E8
 desviacion = 2.462756379339756E7
 moda: Some(1.0E7)
 =======================================
-ANÁLISIS EXPLORATORIO DE DATOS DE: popularity
+ANÁLISIS EXPLORATORIO DE DATOS DE: 'popularity'
 min.: 0.0
 avg.: 3.714890243173323
 max.: 123.167259
 desviacion = 5.685295805726051
 moda: Some(0.473322)
 =======================================
-ANÁLISIS EXPLORATORIO DE DATOS DE: revenue
+ANÁLISIS EXPLORATORIO DE DATOS DE: 'revenue'
 min.: 0.0
 avg.: 2.2700602734693877E7
 max.: 1.118888979E9
 desviacion = 9.03417264900478E7
 moda: Some(6000000.0)
 =======================================
-ANÁLISIS EXPLORATORIO DE DATOS DE: runtime
+ANÁLISIS EXPLORATORIO DE DATOS DE: 'runtime'
 min.: 0.0
 avg.: 95.6265129682997
 max.: 877.0
 desviacion = 39.431514922820654
 moda: Some(90.0)
 =======================================
-ANÁLISIS EXPLORATORIO DE DATOS DE: vote_average
+ANÁLISIS EXPLORATORIO DE DATOS DE: 'vote_average'
 min.: 0.0
 avg.: 5.673641851106627
 max.: 10.0
 desviacion = 2.0106952429665057
 moda: Some(6.0)
 =======================================
-ANÁLISIS EXPLORATORIO DE DATOS DE: vote_count
+ANÁLISIS EXPLORATORIO DE DATOS DE: 'vote_count'
 min.: 0.0
 avg.: 230.30842196033342
 max.: 14075.0
@@ -180,6 +184,186 @@ Released                       -> 3455
 Rumored                        -> 13
 Post Pro                       -> 5
 In Produ                       -> 1
+```
+
+## Métodos de inserción
+
+A continuación mostraremos la metodología que nosotros utilizamos para hacer la inserción de los datos depurados, nosotros utilizamos dos métodos para hacer dicha inserción, el primer método será para la tabla completa de `Movies` y el segundo método será para las diversas tablas obtenidas en el transcurso del proyecto.
+
+PRIMER MÉTODO:
+
+Este método se divide en 3 objetos, el primer objeto que se mostrará será la conexión a la base de datos que utilizaremos para poder almacenar los datos, el segundo sería el método el cual tiene el cuerpo y la estructura del `Insert` que utilizaremos para poder almacenar los datos en las tablas, y el tercero será la utilización del objeto antes mencionado.
+
+- 1er OBJETO `CONFIGURACION`:
+
+```scala
+package config_sql
+
+import cats.effect.unsafe.implicits.global
+import cats.effect.{IO, Resource}
+import com.typesafe.config.ConfigFactory
+import doobie.hikari.HikariTransactor
+
+import scala.concurrent.ExecutionContext
+
+object configuracion {
+
+  private val connectEC: ExecutionContext = ExecutionContext.global
+
+  def transactor: Resource[IO, HikariTransactor[IO]] = {
+    val config = ConfigFactory.load().getConfig("db")
+    HikariTransactor.newHikariTransactor[
+      IO
+    ](
+      config.getString("driver"),
+      config.getString("url"),
+      config.getString("user"),
+      config.getString("password"),
+      connectEC // ExecutionContext requerido para Doobie
+    )
+  }
+}
+```
+
+- 2do OBJETO `CODIGO`:
+
+```scala
+package sql_codigo
+
+import doobie._
+import doobie.implicits._
+
+import cats.effect.unsafe.implicits.global
+import cats.effect._
+
+import cats.implicits._
+
+import movie_case_class._
+import config_sql.configuracion
+
+
+object codigo {
+
+  def insert(est: movie_table): ConnectionIO[Int] = {
+    sql"""
+       INSERT INTO movie (id, adult, budget, homepage, imdb_id,
+       original_language, original_title, overview, popularity, poster_path,
+       release_date, revenue, runtime, status, tagline, title, video, vote_average, vote_count)
+       VALUES (
+         ${est.id},
+         ${est.adult},
+         ${est.budget},
+         ${est.homepage},
+         ${est.imdb_id},
+         ${est.original_language},
+         ${est.original_title},
+         ${est.overview},
+         ${est.popularity},
+         ${est.poster_path},
+         CASE WHEN ${est.release_date} = 'NULL' THEN NULL ELSE ${est.release_date} END,
+         ${est.revenue},
+         ${est.runtime},
+         CASE WHEN LENGTH(${est.status}) > 50 THEN NULL ELSE ${est.status} END,
+         ${est.tagline},
+         ${est.title},
+         ${est.video},
+         ${est.vote_average},
+         ${est.vote_count}
+       )
+     """.update.run
+  }
+
+  //FUNCION PARA METER UNA LISTA DE OBJETOS A UNA DB
+  def insertAll(est: List[movie_table]): IO[List[Int]] = {
+    configuracion.transactor.use { xa =>
+      est.traverse(t => insert(t).transact(xa))
+    }
+  }
+}
+```
+- 3er FUNCIÓN `INSERT_MOVIE()`:
+```scala
+val pelilimpias = datosLimpios.distinctBy(_.id)
+
+
+    val movie_table_list: List[movie_table] = pelilimpias.map { x =>
+      movie_table(
+        adult = x.adult,
+        budget = x.budget,
+        homepage = x.homepage,
+        id = x.id,
+        imdb_id = x.imdb_id,
+        original_language = x.original_language,
+        original_title = x.original_title,
+        overview = x.overview,
+        popularity = x.popularity,
+        poster_path = x.poster_path,
+        release_date = x.release_date,
+        revenue = x.revenue.toDouble, // Asegurar que coincide con el tipo Double
+        runtime = x.runtime.getOrElse(0), // Si runtime es Option[Int], extrae el valor o usa 0
+        status = x.status,
+        tagline = x.tagline,
+        title = x.title,
+        video = x.video,
+        vote_average = x.vote_average,
+        vote_count = x.vote_count.toDouble // Asegurar que coincide con el tipo Double
+      )
+    }.toList
+
+
+
+    def insert_movie(): IO[Unit] = {
+      codigo.insertAll(movie_table_list)
+        .flatMap(result => IO.println(s"FILAS DE MOVIE: ${result.size}"))
+    }
+
+    insert_movie().unsafeRunSync()
+
+  }
+}
+```
+2DO METODO:
+Este método, realiza el mismo procedimiento que el primer método solo que dicho método realiza las 3 operaciones en la misma función:
+
+```scala
+val datosFiltrados = datos.filter { fila =>
+      val columnasExcluyendoId = fila - "id"
+      columnasExcluyendoId.values.exists(_.trim.nonEmpty) &&
+        !columnasExcluyendoId.values.forall(_.trim.toLowerCase == "<unset>")
+    }.distinct
+
+    println(s"Total de filas después de filtrar: ${datosFiltrados.size}")
+
+    def parsearJson[T](jsonStr: String)(implicit reads: Reads[T]): Option[T] = {
+      Try(Json.parse(jsonStr).as[T]).toOption
+    }
+
+    val belongsToCollectionData = datosFiltrados.flatMap { fila =>
+      for {
+        movieId <- Try(fila("id").trim.toInt).toOption
+        jsonStr = fila.getOrElse("belongs_to_collection", "").trim if jsonStr.nonEmpty && jsonStr != "\"\""
+        jsonLimpio = limpiarJsonCrew(jsonStr).replaceAll("'", "\"")
+        jsonObj <- Try(Json.parse(jsonLimpio).validate[JsObject]).toOption.collect { case JsSuccess(obj, _) => obj }
+        id <- (jsonObj \ "id").asOpt[Int]
+        name = (jsonObj \ "name").asOpt[String].filter(_.nonEmpty).getOrElse("null")
+        posterPath = (jsonObj \ "poster_path").asOpt[String].filter(_.nonEmpty).getOrElse("null")
+        backdropPath = (jsonObj \ "backdrop_path").asOpt[String].filter(_.nonEmpty).getOrElse("null")
+        collection = BelongsToCollection(id, name, posterPath, backdropPath)
+      } yield (movieId, collection)
+    }.distinct
+    val distinctData = belongsToCollectionData.distinctBy(_._1).distinctBy(identity)
+    distinctData.foreach { case (_, collection) =>
+      writer.println(s"INSERT INTO belongs_to_collection (collection_id, collection_name, collection_poster_path, collection_backdrop_path) VALUES (${collection.id}, '${collection.name}', '${collection.posterPath}', '${collection.backdropPath}');")
+    }
+
+    println(s"Total de registros insertados: ${belongsToCollectionData.size}")
+  } catch {
+    case e: Exception => println(s"Error crítico: ${e.getMessage}")
+  } finally {
+    reader.close()
+    writer.close()
+  }
+}
 ```
 ## Herramientas Utilizadas
 
