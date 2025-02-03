@@ -3,10 +3,10 @@
 Aquí encontrarán toda la documentación necesaria para la realización de nuestro proyecto.
 
 ## 📂 Contenidos  
-- [Informe](Informe)
-- [Metodología](Metodología)
-- [Resultados](Resultados)
-- [FAQ](FAQ)
+- Informe
+- Descripción de Datos
+- Lectura CSV
+- Análisis Explorativo de Datos (EDA)
 
 # Informe
 Este proyecto tiene como objetivo mejorar la eficiencia de una base de datos mediante la limpieza y depuración de datos inconsistentes o erróneos. Para ello, se implementan técnicas avanzadas de limpieza utilizando el lenguaje de programación Scala y diferentes sentencias de MySQL, un sistema de gestión de bases de datos relacionales de código abierto.
