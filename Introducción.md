@@ -1,71 +1,66 @@
 # Bienvenido a la Wiki del Proyecto de PRACTICUM 1.1
 
-Aquí encontrarán toda la documentación necesaria para la realización de nuestro proyecto.
+Este proyecto tiene como objetivo mejorar la eficiencia de una base de datos mediante la depuración y limpieza de datos erróneos. A través de técnicas avanzadas de limpieza de datos utilizando **Scala** y **MySQL**, buscamos optimizar la calidad de los datos para su análisis posterior. El proyecto incluye el análisis y procesamiento de un conjunto de datos de películas, aplicando modelos lógicos, conceptuales y físicos en la gestión de bases de datos.
 
-## 📂 Contenidos  
-- Informe
-- Descripción de Datos
-- Lectura CSV
-- Análisis Explorativo de Datos (EDA)
+## 📂 Contenidos
+- [Objetivo del Proyecto](#objetivo-del-proyecto)
+- [Estructura de los Datos](#estructura-de-los-datos)
+- [Lectura del CSV](#lectura-del-csv)
+- [Análisis Exploratorio de Datos (EDA)](#análisis-exploratorio-de-datos-eda)
+- [Herramientas Utilizadas](#herramientas-utilizadas)
 
-# Informe
-Este proyecto tiene como objetivo mejorar la eficiencia de una base de datos mediante la limpieza y depuración de datos inconsistentes o erróneos. Para ello, se implementan técnicas avanzadas de limpieza utilizando el lenguaje de programación Scala y diferentes sentencias de MySQL, un sistema de gestión de bases de datos relacionales de código abierto.
+## Objetivo del Proyecto
 
-Nuestro objetivo principal en este proyecto es aplicar conocimientos propuestos por nuestros docentes tutores como lo es la aplicación de ciertas librerías para la facilitación del procesamiento de datos u como la aplicación de los diferentes tipos de modelos que se puede aplicar a una base de datos como lo son los Lógicos, conceptuales y físicos
-## Descripción de Datos
-```
-Columna | Tipo de Dato | Descripción
+El propósito principal de este proyecto es **limpiar y depurar una base de datos** de películas, eliminando registros inconsistentes o erróneos. Para lograr esto, aplicamos diversas técnicas avanzadas de limpieza de datos usando **Scala** y sentencias de **MySQL**. Durante el proyecto, nos enfocamos en:
 
-adult | boolean | Pelicula para adultos
-belongs_to_collection | JSON | Si la pelicula pertenece a una colecccion  Atributos del json:  - id (identificador único de la colección) - name (nombre de la colección) - poster_path (ruta de la imagen del cartel) - backdrop_path (ruta de la imagen de fondo).
-budget | double | Presupuesto para la pelicula
-genres | JSON | Lista de generos de la pelicula  Atributos del json: - id (identificador único) - name (nombre del género)
-homopage | string | URL de la pagina web oficial de la pelicula
-Id | int | Identificador único de la película
-imdb_id | string | identificador único de una entidad en la base de datos de películas en línea Internet Movie Database
-original_language | string | Idioma en el que fue grabada la película
-original title | string | Nombre original de la película
-overview | string | Sinopsis de la pelicula
-popularity | double | Popularidad de la pelicula
-poster_path | string | Imagen de la pelicula (URL)
-production_companies | JSON | Compañias asociadas a la pelicula  Atributos del json:  - id (identificador único) - name (nombre de la compañía)
-production-countries | JSON | Paises donde se estreno la pelicula  Atributos del json: - iso_3166_1 (código para representar los nombres de los países) - name (nombre del país)
-release_date | fecha | Fecha de lanzamiento
-revenue | double | Ingresos ganados
-runtime | double | Duracion de la pelicula
-spoken_languages | JSON | Lista de idiomas de la pelicula. Atributos del json: - iso _639_1 (código que identifica los principales idiomas del mundo) - name (nombre del idioma)
-status | string | Estado pelicula
-tagline | string | Lema de la pelicula
-title | string | Titulo de la pelicula
-video | boolean | Video asociado a la pelicula
-vote_average | double | Votos promedio
-vote_count | int | Numero de votos recibidos
-keywords | JSON | Palabras claves  Atributos del json: - id (identificador único) - name (nombre de la palabra clave)
-cast | JSON | Actores participantes
-crew | JSON | Empleados del equipo tecnico
-ratings | JSON | Calificacion de la pelicula
+- Aplicar **librerías** que faciliten el procesamiento y limpieza de datos.
+- Aplicar **modelos lógicos, conceptuales y físicos** en la estructura de la base de datos para asegurar su calidad y rendimiento.
 
-```
-## Lectura CSV
-Usando Tototoshi en Scala
-```
+## Estructura de los Datos
+
+El conjunto de datos está compuesto por múltiples columnas que representan diversas características de cada película. A continuación se describe la estructura de los datos:
+
+| Columna              | Tipo de Dato | Descripción                                                                                     |
+|----------------------|--------------|-------------------------------------------------------------------------------------------------|
+| **adult**            | boolean      | Película para adultos                                                                            |
+| **belongs_to_collection** | JSON         | Si la película pertenece a una colección. Atributos del JSON: `id`, `name`, `poster_path`, `backdrop_path`  |
+| **budget**           | double       | Presupuesto para la película                                                                    |
+| **genres**           | JSON         | Lista de géneros de la película. Atributos: `id`, `name`                                          |
+| **homepage**         | string       | URL de la página web oficial de la película                                                      |
+| **id**               | int          | Identificador único de la película                                                                |
+| **imdb_id**          | string       | Identificador único en la base de datos de IMDb                                                  |
+| **original_language**| string       | Idioma en el que fue grabada la película                                                         |
+| **original_title**   | string       | Nombre original de la película                                                                   |
+| **overview**         | string       | Sinopsis de la película                                                                          |
+| **popularity**       | double       | Popularidad de la película                                                                        |
+| **poster_path**      | string       | Imagen de la película (URL)                                                                      |
+| **production_companies** | JSON      | Compañías asociadas a la película. Atributos: `id`, `name`                                         |
+| **release_date**     | date         | Fecha de lanzamiento                                                                              |
+| **revenue**          | double       | Ingresos ganados                                                                                 |
+| **runtime**          | double       | Duración de la película                                                                            |
+| **status**           | string       | Estado de la película (e.g., "Released", "Rumored")                                              |
+| **vote_average**     | double       | Promedio de votos                                                                                 |
+| **vote_count**       | int          | Número de votos recibidos                                                                         |
+
+## Lectura del CSV
+
+Para leer el archivo CSV en Scala, utilizamos la librería **Tototoshi CSV**. El siguiente código muestra cómo abrir y leer un archivo CSV:
+
+```scala
 import com.github.tototoshi.csv._
 
 val rutaCsv = "data/pi_movies_complete.csv"
 
-  // Leer el archivo CSV
-  implicit val csvFormat: DefaultCSVFormat = new DefaultCSVFormat {
-    override val delimiter = ';' // Delimitador usado en el archivo
-  }
+// Leer el archivo CSV
+implicit val csvFormat: DefaultCSVFormat = new DefaultCSVFormat {
+  override val delimiter = ';' // Delimitador usado en el archivo
+}
 
-  val reader = CSVReader.open(new File(rutaCsv))
-  val datos = reader.allWithHeaders()
+val reader = CSVReader.open(new File(rutaCsv))
+val datos = reader.allWithHeaders()
 ```
-
-## ANALISIS EXPLORATIVO DE DATOS (EDA):
-
-```
-
+## Análisis Exploratorio de Datos (EDA)
+```scala
 ANÁLISIS EXPLORATORIO DE DATOS DE: budget
 min.: 0.0
 avg.: 7301751.568110123
@@ -185,3 +180,14 @@ Released                       -> 3455
 Rumored                        -> 13
 Post Pro                       -> 5
 In Produ                       -> 1
+```
+## Herramientas Utilizadas
+
+A continuación, se muestran las herramientas utilizadas para la realización de proyecto:
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center;">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/JetBrains_IntelliJ_IDEA_Product_Icon.svg/1200px-JetBrains_IntelliJ_IDEA_Product_Icon.svg.png" width="100" height="100">
+ <img src="https://cdn-icons-png.flaticon.com/512/6132/6132220.png" width="100">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/DataGrip.svg/1024px-DataGrip.svg.png" width="100">
+ <img src="https://w7.pngwing.com/pngs/385/582/png-transparent-mysql-workbench-macos-bigsur-icon-thumbnail.png" width="100">
+ <img src="https://e7.pngegg.com/pngimages/646/324/png-clipart-github-computer-icons-github-logo-monochrome-thumbnail.png" width="100">
