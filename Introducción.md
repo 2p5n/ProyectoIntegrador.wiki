@@ -8,6 +8,7 @@ Este proyecto tiene como objetivo mejorar la eficiencia de una base de datos med
 - [Lectura del CSV](#lectura-del-csv)
 - [Métodos de inserción](#métodos-de-inserción)
 - [Análisis Exploratorio de Datos (EDA)](#análisis-exploratorio-de-datos-eda)
+- [Consultas SQL (Ejemplos)](#consultas-sql-ejemplos)
 - [Herramientas Utilizadas](#herramientas-utilizadas)
 
 ## Objetivo del Proyecto
@@ -39,7 +40,7 @@ El conjunto de datos está compuesto por múltiples columnas que representan div
 | **release_date**     | date         | Fecha de lanzamiento                                                                              |
 | **revenue**          | double       | Ingresos ganados                                                                                 | 
 | **runtime**          | double       | Duración de la película                                                                            |
-| **status**           | string       | Estado de la película (e.g., "Released", "Rumored")                                              |
+| **status**           | string       | Estado de la película ("In Produ","Post Pro","Released","Rumored")                                              |
 | **vote_average**     | double       | Promedio de votos                                                                                 |
 | **vote_count**       | int          | Número de votos recibidos                                                                         |
 
@@ -364,6 +365,35 @@ val datosFiltrados = datos.filter { fila =>
     writer.close()
   }
 }
+```
+## Consultas SQL (Ejemplos)
+En esté campo daremos un ejemplo de la adaptación del lenguaje de `SQL` en `scala` para poder realizar consultas con respecto a la base de datos:
+
+- EJEMPLO 1
+```scala
+def obtenerPeliculasConMayorDuracion(): IO[List[(Int, String, Int)]] = {
+      val query = sql"""
+        SELECT movie_id, title, runtime
+        FROM movie
+        WHERE runtime > 0
+        ORDER BY runtime DESC
+        LIMIT 5;
+      """.query[(Int, String, Int)].to[List]
+      query.transact(xa)
+    }
+```
+- EJEMPLO 2
+```scala
+def obtenerPeliculasConMasDe5Generos(): IO[List[(Int, String, Int)]] = {
+      val query = sql"""
+        SELECT m.movie_id, m.title, COUNT(mg.genre_id) AS total_genres
+        FROM movieGenres mg
+        JOIN movie m ON mg.movie_id = m.movie_id
+        GROUP BY m.movie_id, m.title
+        HAVING total_genres > 5;
+      """.query[(Int, String, Int)].to[List]
+      query.transact(xa)
+    }
 ```
 ## Herramientas Utilizadas
 
